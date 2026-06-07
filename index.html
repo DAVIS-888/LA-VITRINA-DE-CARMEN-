@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LA VITRINA | Estatus & Distinción</title>
+    <!-- Google Fonts para un diseño boutique y sofisticado -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primario: #0d0d0d; /* Negro profundo */
+            --color-secundario: #bda15f; /* Dorado sofisticado */
+            --color-fondo: #f9f9f9;
+            --color-blanco: #ffffff;
+            --fuente-titulos: 'Playfair Display', serif;
+            --fuente-cuerpo: 'Montserrat', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--fuente-cuerpo);
+            background-color: var(--color-fondo);
+            color: var(--color-primario);
+            line-height: 1.6;
+        }
+
+        /* Encabezado */
+        header {
+            background-color: var(--color-primario);
+            color: var(--color-blanco);
+            text-align: center;
+            padding: 2.5rem 1rem;
+            border-bottom: 3px solid var(--color-secundario);
+        }
+
+        header h1 {
+            font-family: var(--fuente-titulos);
+            font-size: 2.8rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-secundario);
+            font-weight: 300;
+        }
+
+        .contenedor {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .contenedor {
+                grid-template-columns: 350px 1fr;
+            }
+        }
+
+        /* Sección del Formulario / Administrador */
+        .panel-admin {
+            background-color: var(--color-blanco);
+            padding: 2rem;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-top: 4px solid var(--color-primario);
+            height: fit-content;
+        }
+
+        .panel-admin h2 {
+            font-family: var(--fuente-titulos);
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #eaeaea;
+            padding-bottom: 0.5rem;
+        }
+
+        .grupo-formulario {
+            margin-bottom: 1.2rem;
+        }
+
+        .grupo-formulario label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .grupo-formulario input, 
+        .grupo-formulario textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #cccccc;
+            border-radius: 2px;
+            font-family: var(--fuente-cuerpo);
+            font-size: 0.9rem;
+            transition: border-color 0.3s;
+        }
+
+        .grupo-formulario input:focus, 
+        .grupo-formulario textarea:focus {
+            outline: none;
+            border-color: var(--color-secundario);
+        }
+
+        button.btn-guardar {
+            width: 100%;
+            background-color: var(--color-primario);
+            color: var(--color-blanco);
+            border: none;
+            padding: 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+            border: 1px solid var(--color-primario);
+        }
+
+        button.btn-guardar:hover {
+            background-color: var(--color-blanco);
+            color: var(--color-primario);
+        }
+
+        /* Sección del Catálogo de Productos */
+        .catalogo {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .tarjeta-producto {
+            background-color: var(--color-blanco);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #eaeaea;
+            transition: transform 0.3s;
+        }
+
+        .tarjeta-producto:hover {
+            transform: translateY(-5px);
+        }
+
+        .imagen-contenedor {
+            width: 100%;
+            height: 280px;
+            background-color: #f0f0f0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .imagen-contenedor img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .info-producto {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .info-producto h3 {
+            font-family: var(--fuente-titulos);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .info-producto .descripcion {
+            font-size: 0.85rem;
+            color: #666666;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .info-producto .precio {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--color-secundario);
+            margin-bottom: 1rem;
+        }
+
+        .btn-eliminar {
+            background-color: transparent;
+            color: #cc0000;
+            border: 1px solid #cc0000;
+            padding: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .btn-eliminar:hover {
+            background-color: #cc0000;
+            color: var(--color-blanco);
+        }
+
+        .sin-productos {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 4rem 1rem;
+            color: #888888;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>La Vitrina</h1>
+        <p>Estatus & Distinción Administrativa</p>
+    </header>
+
+    <div class="contenedor">
+        <!-- Panel Izquierdo: Gestión/Formulario -->
+        <aside class="panel-admin">
+            <h2>Agregar Producto</h2>
+            <form id="formulario-producto">
+                <div class="grupo-formulario">
+                    <label for="nombre">Nombre del Producto</label>
+                    <input type="text" id="nombre" required placeholder="Ej. Reloj Elegant Gold">
+                </div>
+                <div class="grupo-formulario">
+                    <label for="precio">Precio ($)</label>
+                    <input type="number" id="precio" required placeholder="Ej. 350000">
+                </div>
+                <div class="grupo-formulario">
+                    <label for="imagenUrl">URL de la Imagen</label>
+                    <input type="url" id="imagenUrl" required placeholder="https://enlace-de-tu-imagen.com/foto.jpg">
+                </div>
+                <div class="grupo-formulario">
+                    <label for="descripcion">Descripción</label>
+                    <textarea id="descripcion" rows="4" required placeholder="Detalles de exclusividad del artículo..."></textarea>
+                </div>
+                <button type="submit" class="btn-guardar">Guardar en la Nube</button>
+            </form>
+        </aside>
+
+        <!-- Panel Derecho: Muestra del catálogo interactivo -->
+        <main>
+            <div class="catalogo" id="contenedor-catalogo">
+                <div class="sin-productos">Sincronizando con la nube de Firebase...</div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- NUEVA CAPA LOGICA: INTEGRACIÓN CON CLOUD FIRESTORE EN TIEMPO REAL -->
+    <!-- ================================================================= -->
+    <script type="module">
+        // Importación de módulos oficiales web de Firebase
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { getFirestore, collection, onSnapshot, addDoc, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+
+        // Credenciales oficiales de tu proyecto extraídas de la consola
+        const firebaseConfig = {
+            apiKey: "AIzaSyCIBzQcp5sx8mheDM5IrHeDpqft91K7Hmo",
+            authDomain: "la-vitrina-615ad.firebaseapp.com",
+            projectId: "la-vitrina-615ad",
+            storageBucket: "la-vitrina-615ad.firebasestorage.app",
+            messagingSenderId: "24502632904",
+            appId: "1:245026329064:web:32752e109ca634e44a945d"
+        };
+
+        // Inicializar servicios
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        const contenedorCatalogo = document.getElementById("contenedor-catalogo");
+        const formulario = document.getElementById("formulario-producto");
+
+        // 1. ESCUCHAR LA NUBE EN TIEMPO REAL (onSnapshot)
+        // Se ejecuta automáticamente al abrir la página y cada vez que agregas o borras un producto
+        onSnapshot(collection(db, "productos"), (snapshot) => {
+            contenedorCatalogo.innerHTML = ""; // Limpiamos pantalla
+
+            if (snapshot.empty) {
+                contenedorCatalogo.innerHTML = `<div class="sin-productos">No hay artículos exclusivos en vitrina actualmente.</div>`;
+                return;
+            }
+
+            // Pintar los productos dinámicamente
+            snapshot.forEach((doc) => {
+                const producto = doc.data();
+                const id = doc.id; // ID único generado en la nube por Firebase
+
+                // Formateador de moneda para que los precios se vean profesionales (Ej: $350.000)
+                const precioFormateado = new Intl.NumberFormat('es-CO', {
+                    style: 'currency',
+                    currency: 'COP',
+                    minimumFractionDigits: 0
+                }).format(producto.precio);
+
+                const tarjetaHTML = `
+                    <div class="tarjeta-producto">
+                        <div class="imagen-contenedor">
+                            <img src="${producto.imagenUrl}" alt="${producto.nombre}" onerror="this.src='https://via.placeholder.com/300x280?text=Sin+Imagen'">
+                        </div>
+                        <div class="info-producto">
+                            <h3>${producto.nombre}</h3>
+                            <p class="descripcion">${producto.descripcion}</p>
+                            <p class="precio">${precioFormateado}</p>
+                            <button class="btn-eliminar" onclick="eliminarProducto('${id}')">Eliminar de la Nube</button>
+                        </div>
+                    </div>
+                `;
+                contenedorCatalogo.innerHTML += tarjetaHTML;
+            });
+        });
+
+        // 2. ENVIAR NUEVO PRODUCTO A LA NUBE
+        formulario.addEventListener("submit", async (e) => {
+            e.preventDefault(); // Evita que la página parpadee o se recargue
+
+            // Capturar datos del formulario
+            const nombre = document.getElementById("nombre").value;
+            const precio = Number(document.getElementById("precio").value);
+            const imagenUrl = document.getElementById("imagenUrl").value;
+            const descripcion = document.getElementById("descripcion").value;
+
+            try {
+                // Guardar directo en la colección "productos" de Firestore
+                await addDoc(collection(db, "productos"), {
+                    nombre,
+                    precio,
+                    imagenUrl,
+                    descripcion,
+                    fechaCreacion: new Date()
+                });
+                
+                formulario.reset(); // Limpia los campos del formulario tras el éxito
+                alert("¡Artículo exclusivo añadido exitosamente!");
+            } catch (error) {
+                console.error("Error guardando en la nube: ", error);
+                alert("Hubo un percance al subir el producto.");
+            }
+        });
+
+        // 3. ELIMINAR ARTÍCULO DE LA NUBE
+        async function eliminarProducto(idProducto) {
+            if (confirm("¿Estás seguro de que deseas retirar este artículo de la vitrina?")) {
+                try {
+                    await deleteDoc(doc(db, "productos", idProducto));
+                } catch (error) {
+                    console.error("Error eliminando de la nube: ", error);
+                }
+            }
+        }
+
+        // Hacemos la función visible a nivel del navegador para el botón 'onclick'
+        window.eliminarProducto = eliminarProducto;
+    </script>
+</body>
+</html>
